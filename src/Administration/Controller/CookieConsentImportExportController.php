@@ -2,19 +2,26 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_cookieorestbida.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSCPluginSWCookieOrestBida\Administration\Controller;
 
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Shopware\Core\Framework\Uuid\Uuid;
-use Shopware\Core\System\SalesChannel\SalesChannelCollection;
-use WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie\CookieCollection;
-use WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieCategory\CookieCategoryCollection;
-use WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieItem\CookieItemCollection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,10 +32,10 @@ use Symfony\Component\Routing\Attribute\Route;
 class CookieConsentImportExportController extends AbstractController
 {
     /**
-     * @param EntityRepository<CookieCategoryCollection> $categoryRepository
-     * @param EntityRepository<CookieCollection> $cookieRepository
-     * @param EntityRepository<CookieItemCollection> $cookieItemRepository
-     * @param EntityRepository<SalesChannelCollection> $salesChannelRepository
+     * @param EntityRepository<EntityCollection<Entity>> $categoryRepository
+     * @param EntityRepository<EntityCollection<Entity>> $cookieRepository
+     * @param EntityRepository<EntityCollection<Entity>> $cookieItemRepository
+     * @param EntityRepository<EntityCollection<Entity>> $salesChannelRepository
      */
     public function __construct(
         private readonly EntityRepository $categoryRepository,
