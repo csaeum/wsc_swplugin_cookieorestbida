@@ -1,11 +1,17 @@
+/*
+ * This file is part of wsc_swplugin_cookieorestbida.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 import './page/sw-cookie-category-list';
 import './page/sw-cookie-category-detail';
 import './page/sw-cookie-list';
 import './page/sw-cookie-detail';
 import './page/sw-cookie-import-export';
-
-import deDE from './snippet/de-DE.json';
-import enGB from './snippet/en-GB.json';
 
 Shopware.Module.register('sw-cookie-consent', {
     type: 'plugin',
@@ -14,11 +20,6 @@ Shopware.Module.register('sw-cookie-consent', {
     description: 'sw-cookie-consent.general.descriptionTextModule',
     color: '#ff6d52',
     icon: 'regular-shield',
-
-    snippets: {
-        'de-DE': deDE,
-        'en-GB': enGB,
-    },
 
     settingsItem: {
         group: 'plugins',

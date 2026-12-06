@@ -2,18 +2,27 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_cookieorestbida.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSCPluginSWCookieOrestBida\Service;
 
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
-use WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie\CookieCollection;
-use WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieCategory\CookieCategoryCollection;
 
 /**
  * Liefert Konfiguration, Kategorien und Cookies eines Verkaufskanals. Einzige Datenquelle fuer
@@ -24,8 +33,8 @@ class CookieConsentDataProvider
     private const CONFIG_PREFIX = 'WSCPluginSWCookieOrestBida.config.';
 
     /**
-     * @param EntityRepository<CookieCategoryCollection> $categoryRepository
-     * @param EntityRepository<CookieCollection> $cookieRepository
+     * @param EntityRepository<EntityCollection<Entity>> $categoryRepository
+     * @param EntityRepository<EntityCollection<Entity>> $cookieRepository
      */
     public function __construct(
         private readonly EntityRepository $categoryRepository,

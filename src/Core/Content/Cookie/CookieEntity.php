@@ -2,11 +2,20 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_cookieorestbida.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie;
 
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
-use Shopware\Core\System\SalesChannel\SalesChannelCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
+use Shopware\Core\System\SalesChannel\SalesChannelCollection;
 use WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie\Aggregate\CookieTranslation\CookieTranslationCollection;
 use WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieCategory\CookieCategoryEntity;
 use WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieItem\CookieItemCollection;
