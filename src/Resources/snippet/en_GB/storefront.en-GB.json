@@ -1,0 +1,61 @@
+{
+    "wsc": {
+        "cookieConsent": {
+            "consentModal": {
+                "title": "We use cookies",
+                "description": "We use cookies and similar technologies to optimize our website for you.",
+                "managePreferences": "Manage preferences",
+                "acceptAll": "Accept all",
+                "acceptNecessary": "Necessary only",
+                "showPreferences": "Preferences"
+            },
+            "preferencesModal": {
+                "title": "Cookie Preferences",
+                "acceptAll": "Accept all",
+                "acceptNecessary": "Reject all",
+                "savePreferences": "Save preferences",
+                "close": "Close",
+                "sectionWelcome": {
+                    "title": "Your Privacy Choices",
+                    "description": "Here you can set your cookie preferences."
+                },
+                "sectionMore": {
+                    "title": "More Information",
+                    "description": "For any questions, please contact us."
+                }
+            },
+            "footer": {
+                "privacy": "Privacy Policy",
+                "imprint": "Imprint"
+            },
+            "preferencesButton": {
+                "ariaLabel": "Cookie settings"
+            },
+            "service": {
+                "provider": "Provider",
+                "dataCollected": "Data Collected",
+                "dataPurpose": "Purpose",
+                "legalBasis": "Legal Basis",
+                "processingLocation": "Processing Location",
+                "privacyPolicy": "Privacy Policy",
+                "moreInfo": "Learn more",
+                "cookieTable": "Cookies Set",
+                "tableName": "Name",
+                "tableLifetime": "Lifetime",
+                "tableDescription": "Description"
+            },
+            "legalBasis": {
+                "consent": "Consent (Art. 6(1)(a) GDPR)",
+                "legitimate_interest": "Legitimate Interest (Art. 6(1)(f) GDPR)",
+                "contract": "Contract Performance (Art. 6(1)(b) GDPR)",
+                "legal_obligation": "Legal Obligation (Art. 6(1)(c) GDPR)"
+            },
+            "location": {
+                "eu": "European Union",
+                "usa": "USA",
+                "worldwide": "Worldwide",
+                "germany": "Germany"
+            }
+        }
+    }
+}

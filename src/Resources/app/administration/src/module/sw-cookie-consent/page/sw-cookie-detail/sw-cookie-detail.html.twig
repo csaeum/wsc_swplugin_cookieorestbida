@@ -1,0 +1,201 @@
+{% block sw_cookie_detail %}
+<sw-page class="sw-cookie-detail">
+
+    <template #smart-bar-actions>
+        <mt-button variant="secondary" :routerLink="{ name: 'sw.cookie.consent.cookie-list' }">
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+        <sw-button-process
+            :isLoading="isLoading"
+            :processSuccess="isSaveSuccessful"
+            variant="primary"
+            @update:processSuccess="saveFinish"
+            @click="onSave"
+        >
+            {{ $tc('global.default.save') }}
+        </sw-button-process>
+    </template>
+
+    <template #language-switch>
+        <sw-language-switch
+            :disabled="isCreateMode"
+            @on-change="loadCookie"
+        ></sw-language-switch>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            {% block sw_cookie_detail_card_basic %}
+            <mt-card
+                v-if="cookie"
+                :isLoading="isLoading"
+                :title="$tc('sw-cookie-consent.cookie.detail.cardBasic')"
+            >
+                <sw-entity-single-select
+                    :value="cookie.categoryId"
+                    @update:value="cookie.categoryId = $event"
+                    entity="wsc_consent_category"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelCategory')"
+                    label-property="name"
+                    validation="required"
+                ></sw-entity-single-select>
+
+                <sw-entity-multi-select
+                    v-model:entity-collection="cookie.salesChannels"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelSalesChannels')"
+                    :help-text="$tc('sw-cookie-consent.cookie.detail.helpSalesChannels')"
+                    label-property="translated.name"
+                ></sw-entity-multi-select>
+
+                <mt-text-field
+                    v-model="cookie.technicalName"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelTechnicalName')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderTechnicalName')"
+                    validation="required"
+                ></mt-text-field>
+
+                <mt-text-field
+                    v-model="cookie.name"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelName')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderName')"
+                    validation="required"
+                ></mt-text-field>
+
+                <mt-text-field
+                    v-model="cookie.provider"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelProvider')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderProvider')"
+                ></mt-text-field>
+
+                <mt-textarea
+                    v-model="cookie.description"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelDescription')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderDescription')"
+                ></mt-textarea>
+
+                <mt-switch
+                    :model-value="cookie.active"
+                    @update:model-value="cookie.active = $event"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelActive')"
+                ></mt-switch>
+
+                <mt-number-field
+                    v-model="cookie.position"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelPosition')"
+                    :min="0"
+                ></mt-number-field>
+            </mt-card>
+            {% endblock %}
+
+            {% block sw_cookie_detail_card_blocking %}
+            <mt-card
+                v-if="cookie"
+                :isLoading="isLoading"
+                :title="$tc('sw-cookie-consent.cookie.detail.cardBlocking')"
+            >
+                <mt-text-field
+                    v-model="cookie.scriptUrl"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelScriptUrl')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderScriptUrl')"
+                    :helpText="$tc('sw-cookie-consent.cookie.detail.helpScriptUrl')"
+                ></mt-text-field>
+
+                <mt-text-field
+                    v-model="cookie.privacyPolicyUrl"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelPrivacyPolicyUrl')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderPrivacyPolicyUrl')"
+                ></mt-text-field>
+            </mt-card>
+            {% endblock %}
+
+            {% block sw_cookie_detail_card_extended %}
+            <mt-card
+                v-if="cookie"
+                :isLoading="isLoading"
+                :title="$tc('sw-cookie-consent.cookie.detail.cardExtended')"
+            >
+                <mt-textarea
+                    v-model="cookie.dataCollected"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelDataCollected')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderDataCollected')"
+                    :helpText="$tc('sw-cookie-consent.cookie.detail.helpDataCollected')"
+                ></mt-textarea>
+
+                <mt-textarea
+                    v-model="cookie.dataPurpose"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelDataPurpose')"
+                    :placeholder="$tc('sw-cookie-consent.cookie.detail.placeholderDataPurpose')"
+                    :helpText="$tc('sw-cookie-consent.cookie.detail.helpDataPurpose')"
+                ></mt-textarea>
+
+                <sw-single-select
+                    :value="cookie.legalBasis"
+                    @update:value="cookie.legalBasis = $event"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelLegalBasis')"
+                    :options="legalBasisOptions"
+                    :helpText="$tc('sw-cookie-consent.cookie.detail.helpLegalBasis')"
+                ></sw-single-select>
+
+                <sw-single-select
+                    :value="cookie.processingLocation"
+                    @update:value="cookie.processingLocation = $event"
+                    :label="$tc('sw-cookie-consent.cookie.detail.labelProcessingLocation')"
+                    :options="processingLocationOptions"
+                    :helpText="$tc('sw-cookie-consent.cookie.detail.helpProcessingLocation')"
+                ></sw-single-select>
+            </mt-card>
+            {% endblock %}
+
+            {% block sw_cookie_detail_card_cookie_items %}
+            <mt-card
+                v-if="cookie && !isCreateMode"
+                :isLoading="isLoading"
+                :title="$tc('sw-cookie-consent.cookie.detail.cardCookieItems')"
+            >
+                <template #toolbar>
+                    <mt-button
+                        variant="ghost"
+                        size="small"
+                        @click="onAddCookieItem"
+                    >
+                        {{ $tc('sw-cookie-consent.cookie.detail.buttonAddCookieItem') }}
+                    </mt-button>
+                </template>
+
+                <sw-data-grid
+                    v-if="cookie.cookieItems && cookie.cookieItems.length > 0"
+                    :dataSource="cookie.cookieItems"
+                    :columns="cookieItemColumns"
+                    :showSelection="false"
+                    :allowInlineEdit="true"
+                    @inline-edit-save="onCookieItemInlineEditSave"
+                >
+                    <template #column-active="{ item }">
+                        <mt-icon
+                            :name="item.active ? 'regular-checkmark-xs' : 'regular-times-xs'"
+                            :color="item.active ? '#37d046' : '#de294c'"
+                            small
+                        ></mt-icon>
+                    </template>
+
+                    <template #actions="{ item }">
+                        <sw-context-menu-item
+                            variant="danger"
+                            @click="onDeleteCookieItem(item)"
+                        >
+                            {{ $tc('global.default.delete') }}
+                        </sw-context-menu-item>
+                    </template>
+                </sw-data-grid>
+
+                <sw-empty-state
+                    v-else
+                    :title="$tc('sw-cookie-consent.cookie.detail.emptyCookieItems')"
+                ></sw-empty-state>
+            </mt-card>
+            {% endblock %}
+        </sw-card-view>
+    </template>
+
+</sw-page>
+{% endblock %}

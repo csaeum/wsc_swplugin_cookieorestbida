@@ -1,0 +1,108 @@
+/*
+ * WSC | CookieConsent v3 (Orest Bida) - Shopware-Plugin
+ * Lizenz: GPL-3.0-or-later
+ *
+ * Layout-Ergaenzungen zur Library, geladen nach cookieconsent.css. Das Frontend-Script erzeugt
+ * keine style-Attribute (strenge CSP ohne 'unsafe-inline').
+ */
+
+/* Service name on its own line */
+#cc-main .wsc-cc-service__title {
+    display: block;
+    font-weight: 600;
+}
+
+/* Text uses the full width instead of the icon column */
+#cc-main .pm__service-icon {
+    display: none;
+}
+
+#cc-main .pm__service {
+    padding-left: 0.4em;
+}
+
+#cc-main .wsc-cc-service {
+    font-size: 0.9em;
+    margin-top: 8px;
+}
+
+#cc-main .wsc-cc-service__description,
+#cc-main .wsc-cc-service__details {
+    margin: 8px 0;
+}
+
+#cc-main .wsc-cc-service__details {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+#cc-main .wsc-cc-service__cookies {
+    margin-top: 12px;
+}
+
+#cc-main .wsc-cc-table {
+    border-collapse: collapse;
+    font-size: 0.85em;
+    margin-top: 6px;
+    width: 100%;
+}
+
+#cc-main .wsc-cc-table th,
+#cc-main .wsc-cc-table td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 6px;
+    text-align: left;
+    vertical-align: top;
+}
+
+#cc-main .wsc-cc-table thead tr {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+#cc-main .wsc-cc-table code {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    padding: 2px 4px;
+}
+
+/*
+ * Floating settings button (outside of #cc-main). The colors come from the CSS variables of the
+ * library and the theme stylesheet on :root, the position from a modifier class: no inline style.
+ */
+.wsc-cc-settings-button {
+    align-items: center;
+    background: var(--cc-btn-primary-bg, #30363c);
+    border: 0;
+    border-radius: 50%;
+    bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: var(--cc-btn-primary-color, #fff);
+    cursor: pointer;
+    display: flex;
+    font-size: 24px;
+    height: 48px;
+    justify-content: center;
+    position: fixed;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 48px;
+    z-index: 2147483646;
+}
+
+.wsc-cc-settings-button:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.wsc-cc-settings-button:focus-visible,
+.wsc-consent-preferences-link:focus-visible {
+    outline: 3px solid var(--cc-btn-primary-bg, #30363c);
+    outline-offset: 3px;
+}
+
+.wsc-cc-settings-button--bottom-left {
+    left: 20px;
+}
+
+.wsc-cc-settings-button--bottom-right {
+    right: 20px;
+}

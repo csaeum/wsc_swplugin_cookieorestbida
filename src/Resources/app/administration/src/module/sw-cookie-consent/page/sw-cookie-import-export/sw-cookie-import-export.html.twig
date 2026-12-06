@@ -1,0 +1,140 @@
+{% block sw_cookie_import_export %}
+<sw-page class="sw-cookie-import-export">
+
+    <template #content>
+        {% block sw_cookie_import_export_content %}
+
+        {% block sw_cookie_import_export_tabs %}
+        <sw-tabs
+            class="sw-cookie-consent__tabs"
+            position-identifier="sw-cookie-consent"
+        >
+            <sw-tabs-item
+                :route="{ name: 'sw.cookie.consent.index' }"
+                :title="$tc('sw-cookie-consent.general.categories')"
+            >
+                {{ $tc('sw-cookie-consent.general.categories') }}
+            </sw-tabs-item>
+            <sw-tabs-item
+                :route="{ name: 'sw.cookie.consent.cookie-list' }"
+                :title="$tc('sw-cookie-consent.general.cookies')"
+            >
+                {{ $tc('sw-cookie-consent.general.cookies') }}
+            </sw-tabs-item>
+            <sw-tabs-item
+                :route="{ name: 'sw.cookie.consent.import-export' }"
+                :title="$tc('sw-cookie-consent.general.importExport')"
+            >
+                {{ $tc('sw-cookie-consent.general.importExport') }}
+            </sw-tabs-item>
+        </sw-tabs>
+        {% endblock %}
+
+        {% block sw_cookie_import_export_cards %}
+        <sw-card-view>
+            {% block sw_cookie_import_export_export_card %}
+            <mt-card
+                :title="$tc('sw-cookie-consent.importExport.exportTitle')"
+                :isLoading="isExporting"
+            >
+                <p class="sw-cookie-import-export__description">
+                    {{ $tc('sw-cookie-consent.importExport.exportDescription') }}
+                </p>
+                <mt-button
+                    variant="primary"
+                    :isLoading="isExporting"
+                    @click="onExport"
+                >
+                    {{ $tc('sw-cookie-consent.importExport.exportButton') }}
+                </mt-button>
+            </mt-card>
+            {% endblock %}
+
+            {% block sw_cookie_import_export_import_card %}
+            <mt-card
+                :title="$tc('sw-cookie-consent.importExport.importTitle')"
+                :isLoading="isImporting"
+            >
+                <p class="sw-cookie-import-export__description">
+                    {{ $tc('sw-cookie-consent.importExport.importDescription') }}
+                </p>
+
+                <div class="sw-cookie-import-export__file-upload">
+                    <label class="sw-cookie-import-export__file-label">
+                        {{ $tc('sw-cookie-consent.importExport.selectFile') }}
+                    </label>
+                    <input
+                        type="file"
+                        accept=".json,application/json"
+                        @change="onFileInputChange"
+                        ref="fileInput"
+                        class="sw-cookie-import-export__file-input"
+                    />
+                </div>
+
+                <div class="sw-cookie-import-export__file-info" v-if="importFile">
+                    <span class="sw-cookie-import-export__file-name">{{ importFile.name }}</span>
+                    <mt-button
+                        variant="ghost"
+                        size="small"
+                        @click="clearFile"
+                    >
+                        {{ $tc('sw-cookie-consent.importExport.clearFile') }}
+                    </mt-button>
+                </div>
+
+                <mt-button
+                    variant="primary"
+                    :isLoading="isImporting"
+                    :disabled="!importFile"
+                    @click="onImport"
+                    class="sw-cookie-import-export__import-button"
+                >
+                    {{ $tc('sw-cookie-consent.importExport.importButton') }}
+                </mt-button>
+
+                {% block sw_cookie_import_export_stats %}
+                <div class="sw-cookie-import-export__stats" v-if="importStats">
+                    <sw-alert variant="success">
+                        <strong>{{ $tc('sw-cookie-consent.importExport.importComplete') }}</strong>
+                        <ul>
+                            <li v-if="importStats.categoriesCreated > 0">
+                                {{ $tc('sw-cookie-consent.importExport.statsCategoriesCreated', { count: importStats.categoriesCreated }) }}
+                            </li>
+                            <li v-if="importStats.categoriesUpdated > 0">
+                                {{ $tc('sw-cookie-consent.importExport.statsCategoriesUpdated', { count: importStats.categoriesUpdated }) }}
+                            </li>
+                            <li v-if="importStats.cookiesCreated > 0">
+                                {{ $tc('sw-cookie-consent.importExport.statsCookiesCreated', { count: importStats.cookiesCreated }) }}
+                            </li>
+                            <li v-if="importStats.cookiesUpdated > 0">
+                                {{ $tc('sw-cookie-consent.importExport.statsCookiesUpdated', { count: importStats.cookiesUpdated }) }}
+                            </li>
+                            <li v-if="importStats.cookieItemsCreated > 0">
+                                {{ $tc('sw-cookie-consent.importExport.statsCookieItemsCreated', { count: importStats.cookieItemsCreated }) }}
+                            </li>
+                            <li v-if="importStats.cookieItemsUpdated > 0">
+                                {{ $tc('sw-cookie-consent.importExport.statsCookieItemsUpdated', { count: importStats.cookieItemsUpdated }) }}
+                            </li>
+                        </ul>
+                    </sw-alert>
+                </div>
+                {% endblock %}
+            </mt-card>
+            {% endblock %}
+
+            {% block sw_cookie_import_export_info_card %}
+            <mt-card :title="$tc('sw-cookie-consent.importExport.infoTitle')">
+                <sw-alert variant="info">
+                    {{ $tc('sw-cookie-consent.importExport.infoDescription') }}
+                </sw-alert>
+            </mt-card>
+            {% endblock %}
+        </sw-card-view>
+        {% endblock %}
+
+        {% endblock %}
+    </template>
+
+</sw-page>
+{% endblock %}

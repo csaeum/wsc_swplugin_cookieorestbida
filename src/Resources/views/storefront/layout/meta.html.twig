@@ -1,0 +1,38 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{# WSC Cookie Consent - Orest Bida Integration. Kein Inline-CSS/-JS: alles kommt als eigene Datei (CSP-konform). #}
+{% set wscCookieConsentEnabled = config('WSCPluginSWCookieOrestBida.config.enabled') ?? true %}
+
+{% block layout_head_stylesheet %}
+    {{ parent() }}
+
+    {% if wscCookieConsentEnabled %}
+        <link rel="stylesheet" href="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/cookieconsent.css') }}">
+        {# Theme-Farben des Verkaufskanals (Route liefert ein CSS mit :root-Variablen) #}
+        <link rel="stylesheet" href="{{ path('frontend.cookie-consent.theme') }}">
+        {# WSC eigene Layout-Anpassungen (nach der Library laden) #}
+        <link rel="stylesheet" href="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/wsc-cookie-consent.css') }}">
+    {% endif %}
+{% endblock %}
+
+{# Google Consent Mode v2: Der Default-Befehl MUSS vor dem Laden von gtm.js/gtag.js stehen.
+   gtm.js wird von anderen Plugins (z. B. WSC DataLayer GA4/Matomo) im spaeteren Block
+   layout_head_javascript_tracking geladen. Dieser Block (layout_head_meta_tags, ganz oben im
+   <head>) rendert garantiert davor - unabhaengig von der Plugin-Reihenfolge. #}
+{% block layout_head_meta_tags %}
+    {{ parent() }}
+
+    {% if wscCookieConsentEnabled and config('WSCPluginSWCookieOrestBida.config.enableGoogleConsentMode') %}
+        <script src="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/wsc-consent-mode.js') }}"></script>
+    {% endif %}
+{% endblock %}
+
+{% block layout_head_javascript_tracking %}
+    {{ parent() }}
+
+    {% if wscCookieConsentEnabled %}
+        {# Library und Consent-API werden vor dem Banner-Script am Body-Ende gebraucht #}
+        <script src="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/cookieconsent.umd.js') }}"></script>
+        <script src="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/wsc-consent-api.js') }}"></script>
+    {% endif %}
+{% endblock %}

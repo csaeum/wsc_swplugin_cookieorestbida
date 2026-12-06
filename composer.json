@@ -1,0 +1,49 @@
+{
+    "name": "wsc/wsc-plugin-sw-cookie-orest-bida",
+    "description": "WSC | CookieConsent v3 (Orest Bida) zur Integration des Orest Bida CookieConsent Managers",
+    "version": "2026.12.1",
+    "type": "shopware-platform-plugin",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Christian Säum",
+            "email": "Christian.Saeum@Web-SEO-Consulting.eu"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "WSC\\WSCPluginSWCookieOrestBida\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WSC\\WSCPluginSWCookieOrestBida\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "installer-name": "wsc_swplugin_cookieorestbida",
+        "description": {
+            "de-DE": "Vollständige Cookie Consent Integration mit Admin-Interface für Cookie-Kategorien und Cookies, Google Consent Mode v2, JavaScript-Schnittstelle window.wscConsent, Brücke zum Shopware-Cookie-System und automatischer Script-Blockierung.",
+            "en-GB": "Complete cookie consent integration with admin interface for cookie categories and cookies, Google Consent Mode v2, JavaScript interface window.wscConsent, bridge to the Shopware cookie system and automatic script blocking."
+        },
+        "label": {
+            "de-DE": "WSC | CookieConsent v3 (Orest Bida)",
+            "en-GB": "WSC | CookieConsent v3 (Orest Bida)"
+        },
+        "shopware-plugin-class": "WSC\\WSCPluginSWCookieOrestBida\\WSCPluginSWCookieOrestBida",
+        "supportLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu/support",
+            "en-GB": "https://www.Web-SEO-Consulting.eu/support",
+            "fr-FR": "https://www.Web-SEO-Consulting.eu/support"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu",
+            "en-GB": "https://www.Web-SEO-Consulting.eu",
+            "fr-FR": "https://www.Web-SEO-Consulting.eu"
+        }
+    },
+    "require": {
+        "php": ">=8.3",
+        "shopware/core": "~6.7.0"
+    }
+}

@@ -1,0 +1,80 @@
+{% block sw_cookie_category_detail %}
+<sw-page class="sw-cookie-category-detail">
+
+    <template #smart-bar-actions>
+        <mt-button variant="secondary" :routerLink="{ name: 'sw.cookie.consent.index' }">
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+        <sw-button-process
+            :isLoading="isLoading"
+            :processSuccess="isSaveSuccessful"
+            variant="primary"
+            @update:processSuccess="saveFinish"
+            @click="onSave"
+        >
+            {{ $tc('global.default.save') }}
+        </sw-button-process>
+    </template>
+
+    <template #language-switch>
+        <sw-language-switch
+            :disabled="isCreateMode"
+            @on-change="loadCategory"
+        ></sw-language-switch>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <mt-card v-if="category" :isLoading="isLoading">
+                <mt-text-field
+                    v-model="category.technicalName"
+                    :label="$tc('sw-cookie-consent.category.detail.labelTechnicalName')"
+                    :placeholder="$tc('sw-cookie-consent.category.detail.placeholderTechnicalName')"
+                    :helpText="$tc('sw-cookie-consent.category.detail.helpTechnicalName')"
+                    validation="required"
+                ></mt-text-field>
+
+                <mt-text-field
+                    v-model="category.name"
+                    :label="$tc('sw-cookie-consent.category.detail.labelName')"
+                    :placeholder="$tc('sw-cookie-consent.category.detail.placeholderName')"
+                    validation="required"
+                ></mt-text-field>
+
+                <mt-textarea
+                    v-model="category.description"
+                    :label="$tc('sw-cookie-consent.category.detail.labelDescription')"
+                    :placeholder="$tc('sw-cookie-consent.category.detail.placeholderDescription')"
+                ></mt-textarea>
+
+                <mt-switch
+                    :model-value="category.enabled"
+                    @update:model-value="category.enabled = $event"
+                    :label="$tc('sw-cookie-consent.category.detail.labelEnabled')"
+                    :helpText="$tc('sw-cookie-consent.category.detail.helpEnabled')"
+                ></mt-switch>
+
+                <mt-switch
+                    :model-value="category.readOnly"
+                    @update:model-value="category.readOnly = $event"
+                    :label="$tc('sw-cookie-consent.category.detail.labelReadOnly')"
+                    :helpText="$tc('sw-cookie-consent.category.detail.helpReadOnly')"
+                ></mt-switch>
+
+                <mt-switch
+                    :model-value="category.active"
+                    @update:model-value="category.active = $event"
+                    :label="$tc('sw-cookie-consent.category.detail.labelActive')"
+                ></mt-switch>
+
+                <mt-number-field
+                    v-model="category.position"
+                    :label="$tc('sw-cookie-consent.category.detail.labelPosition')"
+                    :min="0"
+                ></mt-number-field>
+            </mt-card>
+        </sw-card-view>
+    </template>
+
+</sw-page>
+{% endblock %}

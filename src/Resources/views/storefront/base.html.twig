@@ -1,0 +1,97 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{#
+    WSC Cookie Consent - Override base template
+    Disable Shopware cookie permission when our plugin is enabled.
+#}
+
+{% set wscCookieConsentEnabled = config('WSCPluginSWCookieOrestBida.config.enabled') ?? true %}
+
+{% block base_cookie_permission %}
+    {% if not wscCookieConsentEnabled %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block base_body_script %}
+    {{ parent() }}
+
+    {% if wscCookieConsentEnabled %}
+        {# Datenschutz-/Impressum-URLs aus der Shopware-Konfiguration aufloesen
+           (automatisch korrekt pro Verkaufskanal und Sprache, leer = Link entfaellt). #}
+        {% set wscPrivacyPageId = config('core.basicInformation.privacyPage') %}
+        {% set wscImprintPageId = config('core.basicInformation.imprintPage') %}
+        {% set wscPrivacyUrl = wscPrivacyPageId ? path('frontend.cms.page', { id: wscPrivacyPageId }) : '' %}
+        {% set wscImprintUrl = wscImprintPageId ? path('frontend.cms.page', { id: wscImprintPageId }) : '' %}
+
+        {# Banner-Texte aus den Shopware-Snippets der aktuellen Sprache aufbauen.
+           Admin-Overrides (Einstellungen -> Snippets) wirken automatisch ueber trans. #}
+        {% set wscTranslations = {
+            consentModal: {
+                title: 'wsc.cookieConsent.consentModal.title'|trans,
+                description: 'wsc.cookieConsent.consentModal.description'|trans,
+                managePreferences: 'wsc.cookieConsent.consentModal.managePreferences'|trans,
+                acceptAll: 'wsc.cookieConsent.consentModal.acceptAll'|trans,
+                acceptNecessary: 'wsc.cookieConsent.consentModal.acceptNecessary'|trans,
+                showPreferences: 'wsc.cookieConsent.consentModal.showPreferences'|trans
+            },
+            preferencesModal: {
+                title: 'wsc.cookieConsent.preferencesModal.title'|trans,
+                acceptAll: 'wsc.cookieConsent.preferencesModal.acceptAll'|trans,
+                acceptNecessary: 'wsc.cookieConsent.preferencesModal.acceptNecessary'|trans,
+                savePreferences: 'wsc.cookieConsent.preferencesModal.savePreferences'|trans,
+                close: 'wsc.cookieConsent.preferencesModal.close'|trans,
+                sectionWelcome: {
+                    title: 'wsc.cookieConsent.preferencesModal.sectionWelcome.title'|trans,
+                    description: 'wsc.cookieConsent.preferencesModal.sectionWelcome.description'|trans
+                },
+                sectionMore: {
+                    title: 'wsc.cookieConsent.preferencesModal.sectionMore.title'|trans,
+                    description: 'wsc.cookieConsent.preferencesModal.sectionMore.description'|trans
+                }
+            },
+            footer: {
+                privacy: 'wsc.cookieConsent.footer.privacy'|trans,
+                imprint: 'wsc.cookieConsent.footer.imprint'|trans
+            },
+            preferencesButton: {
+                ariaLabel: 'wsc.cookieConsent.preferencesButton.ariaLabel'|trans
+            },
+            service: {
+                provider: 'wsc.cookieConsent.service.provider'|trans,
+                dataCollected: 'wsc.cookieConsent.service.dataCollected'|trans,
+                dataPurpose: 'wsc.cookieConsent.service.dataPurpose'|trans,
+                legalBasis: 'wsc.cookieConsent.service.legalBasis'|trans,
+                processingLocation: 'wsc.cookieConsent.service.processingLocation'|trans,
+                privacyPolicy: 'wsc.cookieConsent.service.privacyPolicy'|trans,
+                moreInfo: 'wsc.cookieConsent.service.moreInfo'|trans,
+                cookieTable: 'wsc.cookieConsent.service.cookieTable'|trans,
+                tableName: 'wsc.cookieConsent.service.tableName'|trans,
+                tableLifetime: 'wsc.cookieConsent.service.tableLifetime'|trans,
+                tableDescription: 'wsc.cookieConsent.service.tableDescription'|trans
+            },
+            legalBasis: {
+                consent: 'wsc.cookieConsent.legalBasis.consent'|trans,
+                legitimate_interest: 'wsc.cookieConsent.legalBasis.legitimate_interest'|trans,
+                contract: 'wsc.cookieConsent.legalBasis.contract'|trans,
+                legal_obligation: 'wsc.cookieConsent.legalBasis.legal_obligation'|trans
+            },
+            location: {
+                eu: 'wsc.cookieConsent.location.eu'|trans,
+                usa: 'wsc.cookieConsent.location.usa'|trans,
+                worldwide: 'wsc.cookieConsent.location.worldwide'|trans,
+                germany: 'wsc.cookieConsent.location.germany'|trans
+            }
+        } %}
+
+        {# Wurzel-Element uebergibt die Twig-aufgeloesten Daten an das externe Script (CSP-konform). #}
+        <div data-wsc-cookie-consent
+             data-config-url="{{ path('frontend.cookie-consent.config') }}"
+             data-privacy-url="{{ wscPrivacyUrl }}"
+             data-imprint-url="{{ wscImprintUrl }}"
+             data-translations="{{ wscTranslations|json_encode }}"></div>
+        {# Bruecke zum Shopware-Core (cookie-preference, youtube-video, ...), haengt nur an window.wscConsent #}
+        <script src="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/wsc-shopware-bridge.js') }}"></script>
+        <script src="{{ asset('bundles/wscpluginswcookieorestbida/cookieconsent/wsc-cookie-consent.js') }}"></script>
+    {% endif %}
+{% endblock %}

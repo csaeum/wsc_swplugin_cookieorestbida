@@ -1,0 +1,62 @@
+.sw-cookie-import-export {
+    &__description {
+        margin-bottom: 16px;
+        color: var(--color-darkgray-200);
+    }
+
+    &__file-upload {
+        margin-bottom: 16px;
+    }
+
+    &__file-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    &__file-input {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        border: 1px solid var(--color-gray-300);
+        border-radius: 4px;
+        background-color: var(--color-white);
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--color-shopware-brand-500);
+        }
+    }
+
+    &__file-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding: 8px 12px;
+        background-color: var(--color-gray-100);
+        border-radius: 4px;
+    }
+
+    &__file-name {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    &__import-button {
+        margin-top: 8px;
+    }
+
+    &__stats {
+        margin-top: 24px;
+
+        ul {
+            margin: 8px 0 0 16px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+    }
+}

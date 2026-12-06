@@ -1,0 +1,14 @@
+{% sw_extends '@Storefront/storefront/component/privacy-notice/cookie-permission.html.twig' %}
+
+{#
+    WSC Cookie Consent - Override Shopware Cookie Permission Banner
+    When our plugin is enabled, we hide the Shopware cookie banner completely.
+#}
+
+{% set wscCookieConsentEnabled = config('WSCPluginSWCookieOrestBida.config.enabled') ?? true %}
+
+{% block component_cookie_permission %}
+    {% if not wscCookieConsentEnabled %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% sw_extends '@Storefront/storefront/component/privacy-notice/cookie-configuration.html.twig' %}
+
+{#
+    WSC Cookie Consent - Override Shopware Cookie Configuration Modal
+    When our plugin is enabled, we hide the Shopware cookie configuration completely.
+#}
+
+{% set wscCookieConsentEnabled = config('WSCPluginSWCookieOrestBida.config.enabled') ?? true %}
+
+{% block component_cookie_configuration %}
+    {% if not wscCookieConsentEnabled %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

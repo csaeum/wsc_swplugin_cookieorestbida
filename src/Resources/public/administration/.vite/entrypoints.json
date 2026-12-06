@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/wscpluginswcookieorestbida/administration/",
+  "entryPoints": {
+    "w-s-c-plugin-s-w-cookie-orest-bida": {
+      "css": [
+        "/bundles/wscpluginswcookieorestbida/administration/assets/w-s-c-plugin-s-w-cookie-orest-bida--Ev5svB-.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/wscpluginswcookieorestbida/administration/assets/w-s-c-plugin-s-w-cookie-orest-bida-LVl4kF9D.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

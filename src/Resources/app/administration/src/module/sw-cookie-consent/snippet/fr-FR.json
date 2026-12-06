@@ -1,0 +1,90 @@
+{
+    "sw-cookie-consent": {
+        "general": {
+            "mainMenuItemGeneral": "Consentement aux cookies",
+            "descriptionTextModule": "Gérer les catégories de cookies et les cookies",
+            "categories": "Catégories de cookies",
+            "cookies": "Cookies"
+        },
+        "category": {
+            "title": "Catégories de cookies",
+            "createTitle": "Créer une nouvelle catégorie",
+            "detailTitle": "Modifier la catégorie",
+            "list": {
+                "columnTechnicalName": "Nom technique",
+                "columnName": "Nom",
+                "columnEnabled": "Pré-sélectionné",
+                "columnReadOnly": "Requis",
+                "columnActive": "Actif",
+                "columnPosition": "Position",
+                "buttonCreate": "Créer une catégorie"
+            },
+            "detail": {
+                "labelTechnicalName": "Nom technique",
+                "labelName": "Nom",
+                "labelDescription": "Description",
+                "labelEnabled": "Pré-sélectionné",
+                "labelReadOnly": "Requis (non désactivable)",
+                "labelActive": "Actif",
+                "labelPosition": "Position",
+                "placeholderTechnicalName": "par ex. analytique, marketing",
+                "placeholderName": "Nom d'affichage de la catégorie",
+                "placeholderDescription": "Description pour l'utilisateur",
+                "helpTechnicalName": "Identifiant technique unique, par ex. 'necessary', 'analytics', 'marketing'",
+                "helpEnabled": "Si activé, cette catégorie est présélectionnée par défaut dans la bannière de cookies",
+                "helpReadOnly": "Si activé, l'utilisateur ne peut pas désactiver cette catégorie (par ex. pour les cookies nécessaires)"
+            }
+        },
+        "cookie": {
+            "title": "Cookies",
+            "createTitle": "Créer un nouveau cookie",
+            "detailTitle": "Modifier le cookie",
+            "list": {
+                "columnTechnicalName": "Nom technique",
+                "columnName": "Nom",
+                "columnCategory": "Catégorie",
+                "columnProvider": "Fournisseur",
+                "columnType": "Type",
+                "columnActive": "Actif",
+                "columnPosition": "Position",
+                "buttonCreate": "Créer un cookie"
+            },
+            "detail": {
+                "cardBasic": "Paramètres de base",
+                "cardBlocking": "Blocage de script",
+                "cardTranslations": "Traductions",
+                "labelCategory": "Catégorie",
+                "labelSalesChannels": "Canaux de vente",
+                "helpSalesChannels": "Le cookie n'apparaît dans la bannière que pour les canaux de vente sélectionnés ici. Sans sélection, il n'est affiché nulle part.",
+                "labelTechnicalName": "Nom technique",
+                "labelName": "Nom",
+                "labelDescription": "Description",
+                "labelProvider": "Fournisseur",
+                "labelDuration": "Durée",
+                "labelType": "Type",
+                "labelRegexPattern": "Modèle d'expression régulière",
+                "labelScriptUrl": "URL du script",
+                "labelActive": "Actif",
+                "labelPosition": "Position",
+                "labelPrivacyPolicyUrl": "URL de la politique de confidentialité",
+                "placeholderTechnicalName": "par ex. _ga, session-",
+                "placeholderName": "Nom d'affichage du cookie",
+                "placeholderDescription": "Description du cookie pour l'utilisateur",
+                "placeholderProvider": "par ex. Google, Shopware",
+                "placeholderDuration": "par ex. 1 an, Session",
+                "placeholderRegexPattern": "par ex. _ga.* or ^session-",
+                "placeholderScriptUrl": "par ex. https://www.googletagmanager.com/gtag/js",
+                "placeholderPrivacyPolicyUrl": "par ex. https://policies.google.com/privacy",
+                "helpRegexPattern": "Expression régulière pour faire correspondre les noms de cookies",
+                "helpScriptUrl": "URL du script à bloquer jusqu'à ce que l'utilisateur consente",
+                "typeCookie": "Cookie",
+                "typeLocalStorage": "localStorage",
+                "typeSessionStorage": "sessionStorage"
+            }
+        },
+        "notification": {
+            "successSave": "Enregistré avec succès",
+            "errorSave": "Erreur lors de l'enregistrement"
+        }
+    }
+}

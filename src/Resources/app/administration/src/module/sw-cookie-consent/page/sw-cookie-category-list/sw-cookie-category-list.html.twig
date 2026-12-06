@@ -1,0 +1,109 @@
+{% block sw_cookie_category_list %}
+<sw-page class="sw-cookie-category-list">
+
+    <template #smart-bar-actions>
+        {% block sw_cookie_category_list_smart_bar_actions %}
+        <mt-button variant="primary" @click="$router.push({ name: 'sw.cookie.consent.category-create' })">
+            {{ $tc('sw-cookie-consent.category.list.buttonCreate') }}
+        </mt-button>
+        {% endblock %}
+    </template>
+
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage"></sw-language-switch>
+    </template>
+
+    <template #content>
+        {% block sw_cookie_category_list_content %}
+
+        {% block sw_cookie_category_list_tabs %}
+        <sw-tabs
+            class="sw-cookie-consent__tabs"
+            position-identifier="sw-cookie-consent"
+        >
+            <sw-tabs-item
+                :route="{ name: 'sw.cookie.consent.index' }"
+                :title="$tc('sw-cookie-consent.general.categories')"
+            >
+                {{ $tc('sw-cookie-consent.general.categories') }}
+            </sw-tabs-item>
+            <sw-tabs-item
+                :route="{ name: 'sw.cookie.consent.cookie-list' }"
+                :title="$tc('sw-cookie-consent.general.cookies')"
+            >
+                {{ $tc('sw-cookie-consent.general.cookies') }}
+            </sw-tabs-item>
+            <sw-tabs-item
+                :route="{ name: 'sw.cookie.consent.import-export' }"
+                :title="$tc('sw-cookie-consent.general.importExport')"
+            >
+                {{ $tc('sw-cookie-consent.general.importExport') }}
+            </sw-tabs-item>
+        </sw-tabs>
+        {% endblock %}
+
+        {% block sw_cookie_category_list_grid %}
+        <sw-entity-listing
+            v-if="categories"
+            ref="listing"
+            :items="categories"
+            :repository="categoryRepository"
+            :columns="categoryColumns"
+            :is-loading="isLoading"
+            :show-selection="false"
+            detail-route="sw.cookie.consent.category-detail"
+            identifier="sw-cookie-category-list"
+            @update-records="updateTotal"
+        >
+            <template #column-enabled="{ item }">
+                <mt-icon
+                    v-if="item.enabled"
+                    name="regular-checkmark-xs"
+                    size="16px"
+                    color="#37d046"
+                ></mt-icon>
+                <mt-icon
+                    v-else
+                    name="regular-times-s"
+                    size="16px"
+                    color="#de294c"
+                ></mt-icon>
+            </template>
+
+            <template #column-readOnly="{ item }">
+                <mt-icon
+                    v-if="item.readOnly"
+                    name="regular-checkmark-xs"
+                    size="16px"
+                    color="#37d046"
+                ></mt-icon>
+                <mt-icon
+                    v-else
+                    name="regular-times-s"
+                    size="16px"
+                    color="#de294c"
+                ></mt-icon>
+            </template>
+
+            <template #column-active="{ item }">
+                <mt-icon
+                    v-if="item.active"
+                    name="regular-checkmark-xs"
+                    size="16px"
+                    color="#37d046"
+                ></mt-icon>
+                <mt-icon
+                    v-else
+                    name="regular-times-s"
+                    size="16px"
+                    color="#de294c"
+                ></mt-icon>
+            </template>
+        </sw-entity-listing>
+        {% endblock %}
+
+        {% endblock %}
+    </template>
+
+</sw-page>
+{% endblock %}

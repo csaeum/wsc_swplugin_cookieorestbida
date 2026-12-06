@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title lang="de-DE">Allgemein</title>
+        <title lang="en-GB">General</title>
+
+        <input-field type="bool">
+            <name>enabled</name>
+            <label lang="de-DE">Cookie Banner aktivieren</label>
+            <label lang="en-GB">Enable Cookie Banner</label>
+            <defaultValue>true</defaultValue>
+            <helpText lang="de-DE">Aktiviert den Cookie Consent Banner. Der Shopware Standard-Cookie-Banner wird automatisch deaktiviert. Falls der Shopware-Banner trotzdem erscheint, deaktivieren Sie ihn manuell unter: Einstellungen → Shop → Grundeinstellungen → Cookie-Einwilligung.</helpText>
+            <helpText lang="en-GB">Enables the Cookie Consent Banner. The Shopware default cookie banner is automatically disabled. If the Shopware banner still appears, disable it manually under: Settings → Shop → Basic Settings → Cookie Consent.</helpText>
+        </input-field>
+
+        <input-field type="textarea">
+            <name>ShopwareCookieBanner</name>
+            <label>Hinweis: Shopware Cookie Banner</label>
+            <defaultValue>
+ℹ️ Automatische Deaktivierung:
+
+Wenn dieses Plugin aktiviert ist, wird der Shopware-eigene Cookie Banner automatisch deaktiviert.
+
+Falls der Shopware-Banner trotzdem erscheint:
+
+1. Shopware Admin öffnen
+2. Einstellungen → Grundeinstellungen → Storefront
+3. "Cookie-Erlaubnis" auf AUS setzen
+
+Nach jeder Änderung Cache leeren:
+bin/console cache:clear
+bin/console theme:compile
+            </defaultValue>
+            <disabled>true</disabled>
+        </input-field>
+    </card>
+
+    <card>
+        <title lang="de-DE">Banner Darstellung</title>
+        <title lang="en-GB">Banner Appearance</title>
+
+        <input-field type="single-select">
+            <name>bannerPosition</name>
+            <label lang="de-DE">Position</label>
+            <label lang="en-GB">Position</label>
+            <defaultValue>bottom-center</defaultValue>
+            <options>
+                <option>
+                    <id>bottom-center</id>
+                    <name lang="de-DE">Unten zentriert</name>
+                    <name lang="en-GB">Bottom center</name>
+                </option>
+                <option>
+                    <id>bottom-left</id>
+                    <name lang="de-DE">Unten links</name>
+                    <name lang="en-GB">Bottom left</name>
+                </option>
+                <option>
+                    <id>bottom-right</id>
+                    <name lang="de-DE">Unten rechts</name>
+                    <name lang="en-GB">Bottom right</name>
+                </option>
+                <option>
+                    <id>top</id>
+                    <name lang="de-DE">Oben</name>
+                    <name lang="en-GB">Top</name>
+                </option>
+                <option>
+                    <id>middle</id>
+                    <name lang="de-DE">Mitte (Modal)</name>
+                    <name lang="en-GB">Middle (Modal)</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>bannerLayout</name>
+            <label lang="de-DE">Layout</label>
+            <label lang="en-GB">Layout</label>
+            <defaultValue>box</defaultValue>
+            <options>
+                <option>
+                    <id>box</id>
+                    <name lang="de-DE">Box (kompakt)</name>
+                    <name lang="en-GB">Box (compact)</name>
+                </option>
+                <option>
+                    <id>cloud</id>
+                    <name lang="de-DE">Cloud (abgerundet)</name>
+                    <name lang="en-GB">Cloud (rounded)</name>
+                </option>
+                <option>
+                    <id>bar</id>
+                    <name lang="de-DE">Leiste (volle Breite)</name>
+                    <name lang="en-GB">Bar (full width)</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>theme</name>
+            <label lang="de-DE">Theme</label>
+            <label lang="en-GB">Theme</label>
+            <defaultValue>light</defaultValue>
+            <options>
+                <option>
+                    <id>light</id>
+                    <name lang="de-DE">Hell</name>
+                    <name lang="en-GB">Light</name>
+                </option>
+                <option>
+                    <id>dark-turquoise</id>
+                    <name lang="de-DE">Dunkel Türkis</name>
+                    <name lang="en-GB">Dark Turquoise</name>
+                </option>
+                <option>
+                    <id>light-funky</id>
+                    <name lang="de-DE">Hell Funky</name>
+                    <name lang="en-GB">Light Funky</name>
+                </option>
+                <option>
+                    <id>elegant-black</id>
+                    <name lang="de-DE">Elegant Schwarz</name>
+                    <name lang="en-GB">Elegant Black</name>
+                </option>
+                <option>
+                    <id>custom</id>
+                    <name lang="de-DE">Benutzerdefiniert</name>
+                    <name lang="en-GB">Custom</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="int">
+            <name>borderRadius</name>
+            <label lang="de-DE">Randradius (px)</label>
+            <label lang="en-GB">Border Radius (px)</label>
+            <defaultValue>8</defaultValue>
+            <helpText lang="de-DE">Radius für abgerundete Ecken des Banners und der Buttons.</helpText>
+            <helpText lang="en-GB">Radius for rounded corners of the banner and buttons.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>flipButtons</name>
+            <label lang="de-DE">Button-Reihenfolge umkehren</label>
+            <label lang="en-GB">Flip button order</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Kehrt die Reihenfolge der Buttons im Banner um.</helpText>
+            <helpText lang="en-GB">Reverses the order of the buttons in the banner.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>equalWeightButtons</name>
+            <label lang="de-DE">Buttons mit gleicher Breite</label>
+            <label lang="en-GB">Equal weight buttons</label>
+            <defaultValue>true</defaultValue>
+            <helpText lang="de-DE">Sorgt dafür, dass die Buttons im Banner die gleiche Breite haben.</helpText>
+            <helpText lang="en-GB">Ensures that the buttons in the banner have the same width.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>disablePageInteraction</name>
+            <label lang="de-DE">Seite blockieren bis zur Auswahl</label>
+            <label lang="en-GB">Block page until selection</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Wenn aktiviert, kann der Benutzer die Seite erst nutzen, nachdem er seine Cookie-Einstellungen gewählt hat.</helpText>
+            <helpText lang="en-GB">If enabled, the user can only use the page after choosing their cookie settings.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title lang="de-DE">Benutzerdefiniertes Theme</title>
+        <title lang="en-GB">Custom Theme</title>
+
+        <input-field type="colorpicker">
+            <name>customBackgroundColor</name>
+            <label lang="de-DE">Hintergrundfarbe</label>
+            <label lang="en-GB">Background Color</label>
+            <defaultValue>#ffffff</defaultValue>
+            <helpText lang="de-DE">Nur für "Benutzerdefiniert"-Theme</helpText>
+            <helpText lang="en-GB">Only for "Custom" theme</helpText>
+        </input-field>
+
+        <input-field type="colorpicker">
+            <name>customTextColor</name>
+            <label lang="de-DE">Textfarbe</label>
+            <label lang="en-GB">Text Color</label>
+            <defaultValue>#333333</defaultValue>
+            <helpText lang="de-DE">Nur für "Benutzerdefiniert"-Theme</helpText>
+            <helpText lang="en-GB">Only for "Custom" theme</helpText>
+        </input-field>
+
+        <input-field type="colorpicker">
+            <name>customPrimaryButtonBgColor</name>
+            <label lang="de-DE">Primär-Button Hintergrund</label>
+            <label lang="en-GB">Primary Button Background</label>
+            <defaultValue>#0d6efd</defaultValue>
+            <helpText lang="de-DE">Nur für "Benutzerdefiniert"-Theme</helpText>
+            <helpText lang="en-GB">Only for "Custom" theme</helpText>
+        </input-field>
+
+        <input-field type="colorpicker">
+            <name>customPrimaryButtonTextColor</name>
+            <label lang="de-DE">Primär-Button Text</label>
+            <label lang="en-GB">Primary Button Text</label>
+            <defaultValue>#ffffff</defaultValue>
+            <helpText lang="de-DE">Nur für "Benutzerdefiniert"-Theme</helpText>
+            <helpText lang="en-GB">Only for "Custom" theme</helpText>
+        </input-field>
+
+        <input-field type="colorpicker">
+            <name>customSecondaryButtonBgColor</name>
+            <label lang="de-DE">Sekundär-Button Hintergrund</label>
+            <label lang="en-GB">Secondary Button Background</label>
+            <defaultValue>#eeeeee</defaultValue>
+            <helpText lang="de-DE">Nur für "Benutzerdefiniert"-Theme</helpText>
+            <helpText lang="en-GB">Only for "Custom" theme</helpText>
+        </input-field>
+
+        <input-field type="colorpicker">
+            <name>customSecondaryButtonTextColor</name>
+            <label lang="de-DE">Sekundär-Button Text</label>
+            <label lang="en-GB">Secondary Button Text</label>
+            <defaultValue>#333333</defaultValue>
+            <helpText lang="de-DE">Nur für "Benutzerdefiniert"-Theme</helpText>
+            <helpText lang="en-GB">Only for "Custom" theme</helpText>
+        </input-field>
+
+    </card>
+
+    <card>
+        <title lang="de-DE">Einstellungen-Button</title>
+        <title lang="en-GB">Preferences Button</title>
+
+        <input-field type="bool">
+            <name>showPreferencesButton</name>
+            <label lang="de-DE">Einstellungen-Button anzeigen</label>
+            <label lang="en-GB">Show preferences button</label>
+            <defaultValue>true</defaultValue>
+            <helpText lang="de-DE">Zeigt einen schwebenden Button an, über den der Benutzer seine Cookie-Einstellungen nachträglich ändern kann.</helpText>
+            <helpText lang="en-GB">Shows a floating button that allows the user to change their cookie settings later.</helpText>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>preferencesButtonPosition</name>
+            <label lang="de-DE">Position des Einstellungen-Buttons</label>
+            <label lang="en-GB">Preferences button position</label>
+            <defaultValue>bottom-left</defaultValue>
+            <options>
+                <option>
+                    <id>bottom-left</id>
+                    <name lang="de-DE">Unten links</name>
+                    <name lang="en-GB">Bottom left</name>
+                </option>
+                <option>
+                    <id>bottom-right</id>
+                    <name lang="de-DE">Unten rechts</name>
+                    <name lang="en-GB">Bottom right</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="text">
+            <name>preferencesButtonIcon</name>
+            <label lang="de-DE">Button-Icon</label>
+            <label lang="en-GB">Button Icon</label>
+            <defaultValue>🍪</defaultValue>
+            <helpText lang="de-DE">Emoji oder Text für den Einstellungen-Button (z.B. 🍪, ⚙️, 🔧)</helpText>
+            <helpText lang="en-GB">Emoji or text for the preferences button (e.g. 🍪, ⚙️, 🔧)</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title lang="de-DE">Google Consent Mode</title>
+        <title lang="en-GB">Google Consent Mode</title>
+
+        <input-field type="bool">
+            <name>enableGoogleConsentMode</name>
+            <label lang="de-DE">Google Consent Mode v2 aktivieren</label>
+            <label lang="en-GB">Enable Google Consent Mode v2</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Aktiviert die Integration mit Google Consent Mode v2. Erforderlich für DSGVO-konforme Nutzung von Google Analytics und Google Ads.</helpText>
+            <helpText lang="en-GB">Enables integration with Google Consent Mode v2. Required for GDPR-compliant use of Google Analytics and Google Ads.</helpText>
+        </input-field>
+
+
+
+    </card>
+
+    <card>
+        <title>Erweitert</title>
+        <title lang="en-GB">Advanced</title>
+
+        <input-field type="bool">
+            <name>autoBlockScripts</name>
+            <label lang="de-DE">Automatische Script-Blockierung</label>
+            <label lang="en-GB">Automatic script blocking</label>
+            <defaultValue>true</defaultValue>
+            <helpText lang="de-DE">Wenn aktiviert, werden Scripts basierend auf den bei den Cookies konfigurierten Script-URLs automatisch blockiert, bis der Benutzer zustimmt.</helpText>
+            <helpText lang="en-GB">If enabled, scripts are automatically blocked based on the script URLs configured for cookies until the user consents.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title lang="de-DE">Debug</title>
+        <title lang="en-GB">Debug</title>
+
+        <input-field type="bool">
+            <name>debugMode</name>
+            <label lang="de-DE">Debug-Modus</label>
+            <label lang="en-GB">Debug mode</label>
+            <defaultValue>false</defaultValue>
+            <helpText lang="de-DE">Gibt zusätzliche Debug-Informationen in der Browser-Konsole aus (z.B. Consent-Zustand, Dienste). Nur zur Fehlersuche aktivieren – im Normalbetrieb deaktiviert lassen.</helpText>
+            <helpText lang="en-GB">Outputs additional debug information to the browser console (e.g. consent state, services). Enable only for troubleshooting – leave disabled in normal operation.</helpText>
+        </input-field>
+    </card>
+
+</config>

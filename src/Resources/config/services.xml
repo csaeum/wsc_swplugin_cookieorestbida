@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <!-- Entity Definitions -->
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieCategory\CookieCategoryDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_category" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieCategory\Aggregate\CookieCategoryTranslation\CookieCategoryTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_category_translation" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie\CookieDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_cookie" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie\Aggregate\CookieSalesChannel\CookieSalesChannelDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_cookie_sales_channel" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\Cookie\Aggregate\CookieTranslation\CookieTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_cookie_translation" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieItem\CookieItemDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_cookie_item" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieItem\Aggregate\CookieItemTranslation\CookieItemTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_consent_cookie_item_translation" />
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Service\CookieConsentDataProvider">
+            <argument type="service" id="wsc_consent_category.repository"/>
+            <argument type="service" id="wsc_consent_cookie.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Service\Consent\ConsentReader">
+            <argument type="service" id="WSC\WSCPluginSWCookieOrestBida\Service\CookieConsentDataProvider"/>
+        </service>
+
+        <service id="WSC\WSCPluginSWCookieOrestBida\Storefront\Theme\ThemeCssRenderer">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <!-- Storefront Controller -->
+        <service id="WSC\WSCPluginSWCookieOrestBida\Storefront\Controller\CookieConsentController" public="true">
+            <argument type="service" id="WSC\WSCPluginSWCookieOrestBida\Service\CookieConsentDataProvider"/>
+            <argument type="service" id="WSC\WSCPluginSWCookieOrestBida\Storefront\Theme\ThemeCssRenderer"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <!-- Store-API Route -->
+        <service id="WSC\WSCPluginSWCookieOrestBida\Core\Content\CookieConsent\SalesChannel\CookieConsentConfigRoute">
+            <argument type="service" id="WSC\WSCPluginSWCookieOrestBida\Service\CookieConsentDataProvider"/>
+            <tag name="shopware.store-api.route" />
+        </service>
+
+        <!-- Administration Controller for Import/Export -->
+        <service id="WSC\WSCPluginSWCookieOrestBida\Administration\Controller\CookieConsentImportExportController" public="true">
+            <argument type="service" id="wsc_consent_category.repository"/>
+            <argument type="service" id="wsc_consent_cookie.repository"/>
+            <argument type="service" id="wsc_consent_cookie_item.repository"/>
+            <argument type="service" id="sales_channel.repository"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+    </services>
+</container>
