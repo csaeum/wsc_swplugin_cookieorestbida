@@ -21,7 +21,7 @@ individuelle Zustimmung pro Cookie (Service-Level Consent).
 - Composer-Name: wsc/wsc-plugin-sw-cookie-orest-bida
 - Plugin-Prefix: WSC
 - Vendor: Web-SEO-Consulting
-- Aktuelle Version: 2026.12.1 (siehe composer.json; Tag `v2026-12-1`)
+- Aktuelle Version: 2026.12.2 (siehe composer.json; Tag `v2026-12-2`)
 - Shopware Version: 6.7+ (require shopware/core ~6.7.0), getestet mit 6.7.16.1
 - PHP Version: 8.3+ (CI läuft auf PHP 8.4)
 - Lizenz: AGPL-3.0-or-later
