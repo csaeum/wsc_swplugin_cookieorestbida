@@ -2,7 +2,7 @@
 
 ## Aktueller Stand — 2026-11-30
 
-**Aktives Thema:** keines offen. Zuletzt veröffentlicht: `v2026-12-1` (Plugin 2026.12.1, CookieConsent-Bibliothek 3.3.1; davor `v2026-11-7`, `ConsentReader`, schließt #11). Es gibt keine offenen Issues oder PRs.
+**Aktives Thema:** keines offen. Zuletzt veröffentlicht: `v2026-12-2` (Plugin 2026.12.2, CookieConsent-Bibliothek 3.3.1; davor `v2026-11-7`, `ConsentReader`, schließt #11). Es gibt keine offenen Issues oder PRs.
 Ziel: Orestbida auf aktuelle Version, Shopware-Kompatibilität, Angleichung an das Sulu-Bundle
 `wsc_sulubundle_orestbidacookieconsent` (nur Consent, keine GTM/MTM-Events).
 

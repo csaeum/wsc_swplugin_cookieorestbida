@@ -1,7 +1,7 @@
 {
     "name": "wsc/wsc-plugin-sw-cookie-orest-bida",
     "description": "WSC | CookieConsent v3 (Orest Bida) zur Integration des Orest Bida CookieConsent Managers",
-    "version": "2026.12.1",
+    "version": "2026.12.2",
     "type": "shopware-platform-plugin",
     "license": "AGPL-3.0-or-later",
     "authors": [
